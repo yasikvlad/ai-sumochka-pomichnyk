@@ -232,8 +232,86 @@
           var(--paper);
         overflow: hidden;
       }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+          gap: 56px;
+        }
+      }
       .hero-content {
         max-width: 820px;
+        order: 2;
+      }
+      @media (min-width: 960px) {
+        .hero-content { order: 1; }
+      }
+      .hero-visual {
+        position: relative;
+        order: 1;
+        width: 100%;
+      }
+      @media (min-width: 960px) {
+        .hero-visual { order: 2; }
+      }
+      .hero-video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0a0a0a;
+        box-shadow:
+          0 30px 60px -20px rgba(20, 12, 0, 0.35),
+          0 12px 24px -12px rgba(20, 12, 0, 0.25),
+          0 0 0 1px rgba(212, 175, 55, 0.18);
+        isolation: isolate;
+      }
+      .hero-video-frame::after {
+        /* subtle vignette to anchor video to design */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 50% 100%,
+            transparent 55%,
+            rgba(0, 0, 0, 0.25) 100%
+          );
+        pointer-events: none;
+        z-index: 1;
+      }
+      .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-video-caption {
+        margin: 14px 4px 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-mute);
+        font-style: italic;
+        text-align: center;
+      }
+      @media (min-width: 960px) {
+        .hero-video-caption { text-align: left; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-video { display: none; }
+        .hero-video-frame {
+          background-image: var(--hero-poster-bg);
+          background-size: cover;
+          background-position: center;
+        }
       }
       .hero h1 {
         margin-top: 12px;
@@ -1101,35 +1179,66 @@
     <!-- SECTION 1 — HERO -->
     <section class="hero">
       <div class="container">
-        <div class="hero-content">
-          <p class="eyebrow">
-            Воркшоп для коуча · психолога · помагаючої практики
-          </p>
-          <h1>
-            За один вечір налаштуєте особистого помічника, навіть якщо
-            <span class="ink-italic">не вмієте користуватись ноутбуком.</span>
-          </h1>
-          <p class="hero-sub">
-            2 головних інструмента, які назавжди змінять ваше життя в роботі зі
-            штучним інтелектом.
-          </p>
-          <div class="hero-meta">
-            <div class="item">
-              <strong>299&nbsp;грн</strong>
-              <span>· фіксована ціна</span>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">
+              Воркшоп для коуча · психолога · помагаючої практики
+            </p>
+            <h1>
+              За один вечір налаштуєте особистого помічника, навіть якщо
+              <span class="ink-italic">не вмієте користуватись ноутбуком.</span>
+            </h1>
+            <p class="hero-sub">
+              2 головних інструмента, які назавжди змінять ваше життя в роботі зі
+              штучним інтелектом.
+            </p>
+            <div class="hero-meta">
+              <div class="item">
+                <strong>299&nbsp;грн</strong>
+                <span>· фіксована ціна</span>
+              </div>
+              <div class="item">
+                <strong>2 години live</strong>
+                <span>· Zoom</span>
+              </div>
+              <div class="item">
+                <strong>29 травня</strong>
+                <span>· найближчий потік</span>
+              </div>
             </div>
-            <div class="item">
-              <strong>2 години live</strong>
-              <span>· Zoom</span>
-            </div>
-            <div class="item">
-              <strong>29 травня</strong>
-              <span>· найближчий потік</span>
+            <div class="hero-cta-row">
+              <a href="#signup" class="btn">Беру за 299 грн →</a>
+              <p class="hero-cta-note">Запис залишається на 7 днів</p>
             </div>
           </div>
-          <div class="hero-cta-row">
-            <a href="#signup" class="btn">Беру за 299 грн →</a>
-            <p class="hero-cta-note">Запис залишається на 7 днів</p>
+
+          <div class="hero-visual">
+            <div
+              class="hero-video-frame"
+              style="--hero-poster-bg: url('assets/hero-poster.jpg')"
+            >
+              <video
+                class="hero-video"
+                poster="assets/hero-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="AI-помічник перетворює голос на готові презентації та Instagram-карусельки"
+              >
+                <source
+                  src="assets/hero-mobile.mp4"
+                  type="video/mp4"
+                  media="(max-width: 768px)"
+                />
+                <source src="assets/hero.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="hero-video-caption">
+              Просто наговорюєте голосом — AI робить презентації, карусельки та
+              пости.
+            </p>
           </div>
         </div>
       </div>
